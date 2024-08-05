@@ -1,9 +1,9 @@
-pub struct GameState {
+pub struct Game {
     pub done: bool,
     pub turn: usize,
 }
 
-impl GameState {
+impl Game {
     pub fn new() -> Self {
         Self {
             done: false,

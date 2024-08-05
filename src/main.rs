@@ -4,10 +4,10 @@ use std::thread::sleep;
 use std::time::{Duration, Instant};
 use std::thread;
 use console::Term;
-use gamestate::GameState;
+use game::Game;
 use log::{debug, trace};
 
-mod gamestate;
+mod game;
 
 const MS_PER_TICK: u64 = 50;
 
@@ -21,33 +21,33 @@ fn main() {
     let stdin_channel = spawn_stdin_channel();
 
     // The current tick number and 'done' indicator are the whole mutable game state
-    let mut game_state: GameState = GameState::new();
+    let mut game: Game = Game::new();
 
     debug!("About to start game loop.");
 
     println!("Launching game.  Press 'q' to quit.");
 
     // Main game loop.  Pace is set by MS_PER_TICK, so the simulation can't run too fast, but it could run too slow.
-    while !game_state.done {
-        game_state.turn += 1;
+    while !game.done {
+        game.turn += 1;
         let start = Instant::now();
         
-        process_input(&stdin_channel, &mut game_state);
-        update(&mut game_state);
+        process_input(&stdin_channel, &mut game);
+        update(&mut game);
         render();
 
         sleep(start + Duration::from_millis(MS_PER_TICK) - Instant::now());
     }
 }
 
-fn process_input(stdin_channel: &Receiver<char>, game_state: &mut GameState) {
+fn process_input(stdin_channel: &Receiver<char>, game: &mut Game) {
     match stdin_channel.try_recv() {
         Ok(key) => {
             trace!("Received character '{}'.", key);
             // TODO: pass keypresses to the game state or window that's open
             if key=='q' {
-                debug!("Received command to quit game.");
-                game_state.done = true;
+                debug!("Quitting game at tick {}.", game.turn);
+                game.done = true;
             }
         },
         Err(TryRecvError::Empty) => (),
@@ -55,9 +55,9 @@ fn process_input(stdin_channel: &Receiver<char>, game_state: &mut GameState) {
     }
 }
 
-fn update(game_state: &mut GameState) {
-    if game_state.turn%100==0 {
-        trace!("Tick {}.", game_state.turn);
+fn update(game: &mut Game) {
+    if game.turn%100==0 {
+        trace!("Tick {}.", game.turn);
     }
 }
 
@@ -71,7 +71,7 @@ fn spawn_stdin_channel() -> Receiver<char> {
         // 'Term' from the console crate allows us to read single characters.
         let term = Term::stdout();
         let input = term.read_char().unwrap();
-        tx.send(input);
+        let _ = tx.send(input);
     });
     rx
 }

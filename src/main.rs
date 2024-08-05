@@ -67,11 +67,10 @@ fn render() {
 
 fn spawn_stdin_channel() -> Receiver<char> {
     let (tx,rx) = mpsc::channel::<char>();
+    // 'Term' from the console crate allows us to read single characters.
+    let term = Term::stdout();
     thread::spawn(move || loop {
-        // 'Term' from the console crate allows us to read single characters.
-        let term = Term::stdout();
-        let input = term.read_char().unwrap();
-        let _ = tx.send(input);
+        let _ = tx.send(term.read_char().unwrap());
     });
     rx
 }

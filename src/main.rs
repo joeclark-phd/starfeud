@@ -8,6 +8,7 @@ use game::Game;
 use log::{debug, trace};
 
 mod game;
+mod util;
 
 const MS_PER_TICK: u64 = 50;
 

@@ -19,9 +19,8 @@ impl Game {
         let file = File::open("resources/scenarios/sim.json").expect("file should open read only");
         let universe: Universe = serde_json::from_reader(file).expect("JSON was not well-formatted");
         // Describe the data in the scenario
-        for p in &universe.planets {
-            info!("Found planet {}",p.name);
-        }
+        info!("Universe initialized: {:?}",universe);
+
 
         Self {
             done: false,

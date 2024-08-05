@@ -2,8 +2,11 @@
     "done": false,
     "turn": 0,
     "planets": [
-        {"name":"Earth"}, 
-        {"name":"Mars"}, 
-        {"name":"Pluto"}
+        {"id": 0, "name":"Earth", "position":{"SpacePosition":{"x":0, "y":0}}, "population": 1000000000, "planet_type": "Rocky"}, 
+        {"id": 1, "name":"Mars", "position":{"SpacePosition":{"x":1000, "y":0}}, "population": 100000000, "planet_type": "Rocky"}, 
+        {"id": 2, "name":"Pluto", "position":{"SpacePosition":{"x":0, "y":20000}}, "population": 10000000, "planet_type": "Rocky"}
+    ],
+    "ships": [
+        {"id": 0, "name":"Minnow", "position":{"PlanetPosition":{"planet_id": 0}}}
     ]
 }

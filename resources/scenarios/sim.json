@@ -1,0 +1,9 @@
+{
+    "done": false,
+    "turn": 0,
+    "planets": [
+        {"name":"Earth"}, 
+        {"name":"Mars"}, 
+        {"name":"Pluto"}
+    ]
+}

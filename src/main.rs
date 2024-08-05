@@ -20,8 +20,8 @@ fn main() {
     // the thread that receives keyboard input
     let stdin_channel = spawn_stdin_channel();
 
-    // The current tick number and 'done' indicator are the whole mutable game state
-    let mut game: Game = Game::new();
+    // TODO: first give the user a menu where they can choose to create a new game or load one from disk
+    let mut game: Game = Game::initialize();
 
     debug!("About to start game loop.");
 

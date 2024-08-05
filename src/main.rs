@@ -1,4 +1,3 @@
-use std::io;
 use std::sync::mpsc;
 use std::sync::mpsc::{Receiver, TryRecvError};
 use std::thread::sleep;
@@ -6,6 +5,7 @@ use std::time::{Duration, Instant};
 use std::thread;
 use console::Term;
 use gamestate::GameState;
+use log::{debug, trace};
 
 mod gamestate;
 
@@ -14,12 +14,18 @@ const MS_PER_TICK: u64 = 50;
 /// Launches the simulation's main "game loop".
 fn main() {
 
+    // initialize logging
+    env_logger::builder().filter_level(log::LevelFilter::Trace).init();
+
     // the thread that receives keyboard input
     let stdin_channel = spawn_stdin_channel();
 
     // The current tick number and 'done' indicator are the whole mutable game state
     let mut game_state: GameState = GameState::new();
 
+    debug!("About to start game loop.");
+
+    println!("Launching game.  Press 'q' to quit.");
 
     // Main game loop.  Pace is set by MS_PER_TICK, so the simulation can't run too fast, but it could run too slow.
     while !game_state.done {
@@ -37,21 +43,21 @@ fn main() {
 fn process_input(stdin_channel: &Receiver<char>, game_state: &mut GameState) {
     match stdin_channel.try_recv() {
         Ok(key) => {
+            trace!("Received character '{}'.", key);
             // TODO: pass keypresses to the game state or window that's open
             if key=='q' {
+                debug!("Received command to quit game.");
                 game_state.done = true;
             }
         },
         Err(TryRecvError::Empty) => (),
         Err(TryRecvError::Disconnected) => panic!("Input channel disconnected."),
     }
-    // TODO: implement a "quit" button
 }
 
 fn update(game_state: &mut GameState) {
-    println!("tick {}",game_state.turn);
-    if game_state.turn==200 {
-        game_state.done = true;
+    if game_state.turn%100==0 {
+        trace!("Tick {}.", game_state.turn);
     }
 }
 

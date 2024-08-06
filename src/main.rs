@@ -4,8 +4,11 @@ use std::thread::sleep;
 use std::time::{Duration, Instant};
 use std::thread;
 use console::Term;
+use game::universe::Universe;
 use game::Game;
 use log::{debug, trace};
+use game::universe::ship::{Ship, ShipMission};
+use util::position::Position;
 
 mod game;
 mod util;
@@ -16,7 +19,7 @@ const MS_PER_TICK: u64 = 50;
 fn main() {
 
     // initialize logging
-    env_logger::builder().filter_level(log::LevelFilter::Trace).init();
+    env_logger::builder().filter_level(log::LevelFilter::Debug).init();
 
     // the thread that receives keyboard input
     let stdin_channel = spawn_stdin_channel();
@@ -34,7 +37,10 @@ fn main() {
         let start = Instant::now();
         
         process_input(&stdin_channel, &mut game);
-        update(&mut game);
+        if game.done {break;}
+
+        update(&game);
+        update_ships(&game);
         render();
 
         sleep(start + Duration::from_millis(MS_PER_TICK) - Instant::now());
@@ -56,10 +62,43 @@ fn process_input(stdin_channel: &Receiver<char>, game: &mut Game) {
     }
 }
 
-fn update(game: &mut Game) {
-    if game.turn%100==0 {
-        trace!("Tick {}.", game.turn);
+fn update(game: &Game) {
+    if game.turn%10==0 {
+        debug!("Tick {}.", game.turn);
     }
+}
+
+/// Iterate over all ships, and update them according to their current "mission".
+fn update_ships(game: &Game) {
+    let mut ships = game.universe.ships.borrow_mut();
+
+    for ship in ships.iter_mut() {
+        trace!("Ship {} is at position {:?} and doing mission {:?}", ship.name, ship.position, ship.mission);
+        match ship.mission {
+            ShipMission::Idle => {
+                debug!("Ship {}:{} is Idle and will head to planet 1.", ship.id, ship.name);
+                ship.mission = ShipMission::GoToPlanet{planet_id: 1}
+            },
+            ShipMission::GoToPlanet{planet_id} => {
+                // get distance to planet
+                let planet = game.universe.planets.iter().find(|&x| x.id==planet_id).expect("Destination planet does not exist");
+                let distance_from_planet = game.universe.get_distance_between_positions(&ship.position, &planet.position);
+                if(distance_from_planet <= ship.speed) {
+                    debug!("Ship {}:{} has arrived at Planet {} and will set course for planet {}.", ship.id, ship.name, planet_id, (planet_id+1)%3);
+                    // if less than ship speed, arrive at planet
+                    ship.position = Position::PlanetPosition{planet_id};
+                    // now that we've arrived, go to the next planet in the list
+                    // TODO: create an "AI" system to decide where to go next
+                    ship.mission = ShipMission::GoToPlanet { planet_id: (planet_id+1)%3 }
+                } else {
+                    // otherwise, find a position along the path and set position there
+                    ship.position = game.universe.get_position_between_positions(&ship.position, &planet.position, &ship.speed);
+                }
+            }
+        }
+    }
+
+
 }
 
 fn render() {

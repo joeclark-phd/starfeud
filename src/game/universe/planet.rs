@@ -2,13 +2,14 @@ use serde::Deserialize;
 
 use crate::util::position::Position;
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Default)]
 enum PlanetType {
+    #[default]
     Rocky,
     GasGiant,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Default)]
 pub struct Planet {
     pub id: u64,
     pub name: String,

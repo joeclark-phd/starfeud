@@ -7,6 +7,6 @@
         {"id": 2, "name":"Pluto", "position":{"SpacePosition":{"x":0, "y":20000}}, "population": 10000000, "planet_type": "Rocky"}
     ],
     "ships": [
-        {"id": 0, "name":"Minnow", "position":{"PlanetPosition":{"planet_id": 0}}}
+        {"id": 0, "name":"Minnow", "speed": 80.0, "position":{"PlanetPosition":{"planet_id": 0}}}
     ]
 }

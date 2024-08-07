@@ -3,7 +3,7 @@ use serde::Deserialize;
 use crate::util::position::Position;
 
 #[derive(Debug, Deserialize, Default)]
-enum PlanetType {
+pub enum PlanetType {
     #[default]
     Rocky,
     GasGiant,

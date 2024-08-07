@@ -12,11 +12,17 @@ pub enum ShipMission {
 #[derive(Debug, Deserialize)]
 pub struct Ship {
     pub id: u64,
-    pub name: String,
-    pub position: Position,
-    pub speed: f64, // distance units per turn
 
-    /// What the ship is currently working on
     #[serde(default)]
+    /// The name of the Ship. If blank (the default), the game will generate a random name.
+    pub name: String,
+
+    pub position: Position,
+    
+    /// Distance units per turn
+    pub speed: f64, 
+
+    #[serde(default)]
+    /// What the ship is currently working on
     pub mission: ShipMission,
 }

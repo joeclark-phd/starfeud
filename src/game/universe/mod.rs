@@ -13,6 +13,7 @@ pub mod ship;
 pub struct Universe {
     pub planets: Vec<Planet>,
     pub ships: RefCell<Vec<Ship>>, // RefCell allows us to borrow just ships as mutable while leaving the rest of the universe immutable
+    pub ship_name_source: String,
 }
 
 impl Universe {

@@ -2,14 +2,14 @@ use serde::Deserialize;
 
 use crate::util::position::Position;
 
-#[derive(Default, Debug, Deserialize)]
+#[derive(Default, Debug, Deserialize, Clone)]
 pub enum ShipMission {
     #[default]
     Idle,
     GoToPlanet{planet_id: u64},
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Clone)]
 pub struct Ship {
     pub id: u64,
 

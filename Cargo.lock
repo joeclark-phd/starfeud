@@ -61,6 +61,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "bufferbuffer"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f230e3feb3791c906dd4dec65f51497d7c6e831cd825c59e083817183b3c0fff"
+
+[[package]]
 name = "byteorder"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -346,6 +352,7 @@ dependencies = [
 name = "starfeud"
 version = "0.1.0"
 dependencies = [
+ "bufferbuffer",
  "capitalize",
  "console",
  "env_logger",

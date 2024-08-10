@@ -1,15 +1,13 @@
 {
-    "done": false,
-    "turn": 0,
     "planets": [
-        {"id": 0, "name":"Earth", "position":{"SpacePosition":{"x":0, "y":0}}, "population": 1000000000, "planet_type": "Rocky"}, 
-        {"id": 1, "name":"Mars", "position":{"SpacePosition":{"x":1000, "y":0}}, "population": 100000000, "planet_type": "Rocky"}, 
-        {"id": 2, "name":"Pluto", "position":{"SpacePosition":{"x":0, "y":20000}}, "population": 10000000, "planet_type": "Rocky"}
+        {"id": 0, "name":"Earth", "position":{"SpacePosition":{"x":0, "y":0}}, "planet_type": "Rocky"}, 
+        {"id": 1, "name":"Mars", "position":{"SpacePosition":{"x":1000, "y":0}}, "planet_type": "Rocky"}, 
+        {"id": 2, "name":"Pluto", "position":{"SpacePosition":{"x":0, "y":20000}}, "planet_type": "Rocky"}
     ],
     "ships": [
-        {"id": 0, "name":"Minnow", "speed": 80.0, "position":{"PlanetPosition":{"planet_id": 0}}},
-        {"id": 0, "name":"", "speed": 175.0, "position":{"PlanetPosition":{"planet_id": 0}}},
-        {"id": 0, "speed": 55.0, "position":{"PlanetPosition":{"planet_id": 0}}}
+        {"id": 0, "name":"Xiaofang", "speed": 80.0, "position":{"PlanetPosition":{"planet_id": 0}}},
+        {"id": 0, "name":"Bonnie", "speed": 175.0, "position":{"PlanetPosition":{"planet_id": 0}}},
+        {"id": 0, "name":"Virginia", "speed": 55.0, "position":{"PlanetPosition":{"planet_id": 0}}}
     ],
     "ship_name_source": "ship_names.txt"
 }

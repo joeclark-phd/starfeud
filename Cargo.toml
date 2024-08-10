@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+bufferbuffer = "0.2.0"
 capitalize = "0.3.4"
 console = "0.15.8"
 env_logger = "0.11.5"

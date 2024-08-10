@@ -1,17 +1,22 @@
+use std::fs::File;
 use std::sync::mpsc;
 use std::sync::mpsc::{Receiver, TryRecvError};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 use std::thread;
+use bufferbuffer::DoubleBuffer;
 use console::Term;
 use game::Game;
 use log::{debug, trace};
-use game::universe::ship::ShipMission;
-use util::position::Position;
+use serde_json::Value;
+use universe::planet::Planet;
+use universe::ship::Ship;
 
 mod game;
+mod universe;
 mod util;
 mod systems;
+
 
 const MS_PER_TICK: u64 = 50;
 
@@ -24,8 +29,24 @@ fn main() {
     // the thread that receives keyboard input
     let stdin_channel = spawn_stdin_channel();
 
-    // TODO: first give the user a menu where they can choose to create a new game or load one from disk
     let mut game: Game = Game::initialize();
+
+    // Load the scenario/save from the JSON file.
+    // TODO: first give the user a menu where they can choose to create a new game or load one from disk
+    let file = File::open("resources/scenarios/sim.json").expect("Scenario file couldn't be opened.");
+    let mut scenario: Value = serde_json::from_reader(file).expect("JSON was not well formatted.");
+
+    // Initialize the simulation data using a Double Buffer pattern.  Each turn, we build up the "next" game state
+    // while keeping the current one immutable, then we switch the buffers in the subsequent turn.
+    let mut planetbuf: DoubleBuffer<Vec<Planet>> = DoubleBuffer::new(
+        serde_json::from_value(scenario["planets"].take()).expect("Planet array was not valid."),
+        Vec::new(),
+    );
+    let mut shipbuf: DoubleBuffer<Vec<Ship>> = DoubleBuffer::new(
+        serde_json::from_value(scenario["ships"].take()).expect("Ship array was not valid."),
+        Vec::new(),
+    );
+
 
     debug!("About to start game loop.");
 
@@ -40,7 +61,16 @@ fn main() {
         if game.done {break;}
 
         update(&game);
-        systems::ship_system::update_ships(&game);
+
+        systems::planet_system::update_planetbuf(&mut planetbuf);
+        systems::ship_system::update_shipbuf(&mut shipbuf, &planetbuf.next_immut());
+        planetbuf.switch();
+        shipbuf.switch();
+
+        // systems::ship_system::update_ships(&game);
+
+        
+        
         render();
 
         sleep(start + Duration::from_millis(MS_PER_TICK) - Instant::now());

@@ -58,21 +58,22 @@ fn main() {
 
     // Main game loop.  Pace is set by MS_PER_TICK, so the simulation can't run too fast, but it could run too slow.
     while !game.done {
-        game.turn += 1;
         let start = Instant::now();
         
         process_input(&stdin_channel, &mut game);
         if game.done {break;}
+        if !game.paused {
 
-        update(&game);
+            update(&game);
+            systems::planet_system::update_planetbuf(&mut planetbuf);
+            systems::ship_system::update_shipbuf(&mut shipbuf, &planetbuf.next_immut());
+            planetbuf.switch();
+            shipbuf.switch();
+            game.turn += 1;
 
-        systems::planet_system::update_planetbuf(&mut planetbuf);
-        systems::ship_system::update_shipbuf(&mut shipbuf, &planetbuf.next_immut());
-        planetbuf.switch();
-        shipbuf.switch();
-        
+        }
+
         render();
-
         sleep(start + Duration::from_millis(MS_PER_TICK) - Instant::now());
     }
 }
@@ -85,6 +86,10 @@ fn process_input(stdin_channel: &Receiver<char>, game: &mut Game) {
             if key=='q' {
                 debug!("Quitting game at tick {}.", game.turn);
                 game.done = true;
+            }
+            if key=='p' {
+                debug!("Game {}paused at tick {}", if game.paused {"un"} else {""}, game.turn);
+                game.paused = !game.paused;
             }
         },
         Err(TryRecvError::Empty) => (),

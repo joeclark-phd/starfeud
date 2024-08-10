@@ -6,7 +6,7 @@ use markov_namegen::CharacterChainGenerator;
 pub struct Game {
     pub done: bool,
     pub turn: usize,
-    ship_name_generator: CharacterChainGenerator,
+    pub ship_name_generator: CharacterChainGenerator,
 }
 
 impl Game {
@@ -18,7 +18,7 @@ impl Game {
 
         // // Certain markers in the JSON are signals to do procedural generation. Now do that.
         // // (Note: later we may want some of this to be "lazy" and only done when needed, not in a big batch.)
-        let mut ship_name_generator = Self::create_ship_name_generator();
+        //let ship_name_generator = Self::create_ship_name_generator();
         // universe = Self::do_procedural_generation(universe, &mut ship_name_generator);
 
         // Describe the data in the scenario
@@ -27,7 +27,7 @@ impl Game {
         Self {
             done: false,
             turn: 0,
-            ship_name_generator: ship_name_generator
+            ship_name_generator: Self::create_ship_name_generator()
         }
     }
 
@@ -42,20 +42,6 @@ impl Game {
             .build()
     }
 
-    // Certain markers in the JSON data of a scenario or saved universe indicate that procedural generation is required.
-    // This function reviews the universe data and generates new data when it finds the following tokens:
-    // - empty/missing ship name: generate a name
-    // fn do_procedural_generation(mut universe: Universe, mut ship_name_generator: &mut CharacterChainGenerator) -> Universe {
-    //     {
-    //         let mut ships = universe.ships.borrow_mut();
-    //         for ship in  ships.iter_mut() {
-    //             if ship.name.is_empty() {
-    //                 ship.name = ship_name_generator.generate_one().capitalize();
-    //             }
-    //         }
-    //     }
-    //     universe
-    // }
 
 
 

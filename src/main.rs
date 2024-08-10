@@ -70,10 +70,6 @@ fn main() {
         systems::ship_system::update_shipbuf(&mut shipbuf, &planetbuf.next_immut());
         planetbuf.switch();
         shipbuf.switch();
-
-        // systems::ship_system::update_ships(&game);
-
-        
         
         render();
 

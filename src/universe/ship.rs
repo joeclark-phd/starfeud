@@ -1,17 +1,16 @@
+use std::collections::VecDeque;
+
 use serde::Deserialize;
 
 use crate::util::position::Position;
 
-#[derive(Default, Debug, Deserialize, Clone)]
+#[derive(Debug, Deserialize, Clone)]
 pub enum ShipMission {
-    #[default]
-    Idle,
     GoToBase{base_id: u64},
 }
 
 #[derive(Debug, Deserialize, Clone)]
 pub struct Ship {
-    #[serde(default)]
     /// The name of the Ship. If blank (the default), the game will generate a random name.
     pub name: String,
 
@@ -22,5 +21,5 @@ pub struct Ship {
 
     #[serde(default)]
     /// What the ship is currently working on
-    pub mission: ShipMission,
+    pub mission_queue: VecDeque<ShipMission>,
 }

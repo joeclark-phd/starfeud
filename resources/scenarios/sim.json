@@ -1,12 +1,13 @@
 {
     "planets": {
         "0": {"name":"Earth", "position":{"SpacePosition":{"x":0, "y":0}}, "planet_type": "Rocky"}, 
-        "1": {"name":"Mars", "position":{"SpacePosition":{"x":500, "y":0}}, "planet_type": "Rocky"}, 
+        "1": {"name":"Jupiter", "position":{"SpacePosition":{"x":800, "y":0}}, "planet_type": "GasGiant"}, 
         "2": {"name":"Pluto", "position":{"SpacePosition":{"x":0, "y":2000}}, "planet_type": "Rocky"}
     },
     "bases": {
         "0": {"name":"Unified Earth", "position":{"PlanetPosition":{"planet_id": 0}}},
-        "1": {"name":"Pluto Station", "position":{"PlanetPosition":{"planet_id": 2}}}
+        "42": {"name":"Jupiter Atmospheric", "position":{"PlanetPosition":{"planet_id": 1}}},
+        "1": {"name":"Pluto Spaceport", "position":{"PlanetPosition":{"planet_id": 2}}}
     },
     "ships": {
         "0": {"name":"", "speed": 55.0, "position":{"PlanetPosition":{"planet_id": 0}}}

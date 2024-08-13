@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::fs::File;
 use std::sync::mpsc;
 use std::sync::mpsc::{Receiver, TryRecvError};
@@ -41,19 +42,19 @@ fn main() {
 
     // Initialize the simulation data using a Double Buffer pattern.  Each turn, we build up the "next" game state
     // while keeping the current one immutable, then we switch the buffers in the subsequent turn.
-    let mut planetbuf: DoubleBuffer<Vec<Planet>> = DoubleBuffer::new(
+    let mut planetbuf: DoubleBuffer<HashMap<u64,Planet>> = DoubleBuffer::new(
         serde_json::from_value(scenario["planets"].take()).expect("Planet array was not valid."),
-        Vec::new(),
+        HashMap::new(),
     );
-    let mut basebuf: DoubleBuffer<Vec<Base>> = DoubleBuffer::new(
+    let mut basebuf: DoubleBuffer<HashMap<u64,Base>> = DoubleBuffer::new(
         serde_json::from_value(scenario["bases"].take()).expect("Base array was not valid."),
-        Vec::new(),
+        HashMap::new(),
     );
-    let mut ships: Vec<Ship> = serde_json::from_value(scenario["ships"].take()).expect("Ship array was not valid.");
+    let mut ships: HashMap<u64,Ship> = serde_json::from_value(scenario["ships"].take()).expect("Ship array was not valid.");
     procedurally_complete_ship_data(&mut ships, &mut game.ship_name_generator);
-    let mut shipbuf: DoubleBuffer<Vec<Ship>> = DoubleBuffer::new(
+    let mut shipbuf: DoubleBuffer<HashMap<u64,Ship>> = DoubleBuffer::new(
         ships,
-        Vec::new(),
+        HashMap::new(),
     );
 
 

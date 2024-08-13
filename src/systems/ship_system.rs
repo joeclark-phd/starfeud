@@ -1,4 +1,5 @@
 use std::cell::Ref;
+use std::collections::HashMap;
 
 use bufferbuffer::DoubleBuffer;
 use log::{debug, trace};
@@ -12,12 +13,12 @@ use crate::util::position::{get_distance_between_positions, get_position_between
 mod ship_ai;
 
 /// Iterate over all ships, and update them according to their current "mission".
-pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<Vec<Ship>>, planets: &Ref<Vec<Planet>>, bases: &Ref<Vec<Base>>) {
+pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<HashMap<u64,Ship>>, planets: &Ref<HashMap<u64,Planet>>, bases: &Ref<HashMap<u64,Base>>) {
 
     // Clear the ship buffer and rebuild it completely.  Note: we might optimize in the future by just updating them in place.
-    *shipbuf.next() = Vec::new();
+    *shipbuf.next() = HashMap::new();
 
-    for ship in shipbuf.current().iter() {
+    for (ship_id,ship) in shipbuf.current().iter() {
         trace!("Ship {} is at position {:?} and doing mission {:?}", ship.name, ship.position, ship.mission);
         let mut new_ship = ship.clone();
 
@@ -28,8 +29,8 @@ pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<Vec<Ship>>, planets: &Ref<Vec<
             },
             ShipMission::GoToBase{base_id} => {
                 // get distance to planet
-                let base = bases.iter().find(|&x| x.id==base_id).expect("Destination base does not exist");
-                let distance_from_planet = get_distance_between_positions(&ship.position, &base.position, planets, &bases);
+                let base = bases.get(&base_id).expect("Destination base does not exist.");
+                let distance_from_planet = get_distance_between_positions(&ship.position, &base.position, planets, bases);
                 if distance_from_planet <= ship.speed {
                     // if less than ship speed, arrive at planet
                     new_ship.position = Position::BasePosition { base_id };
@@ -43,6 +44,6 @@ pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<Vec<Ship>>, planets: &Ref<Vec<
             }
         }
         // Push the new and updated ship to the "next" buffer for the next step of the simulation.
-        shipbuf.next().push(new_ship);
+        shipbuf.next().insert(*ship_id, new_ship);
     }
 }

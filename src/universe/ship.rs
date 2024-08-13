@@ -11,8 +11,6 @@ pub enum ShipMission {
 
 #[derive(Debug, Deserialize, Clone)]
 pub struct Ship {
-    pub id: u64,
-
     #[serde(default)]
     /// The name of the Ship. If blank (the default), the game will generate a random name.
     pub name: String,

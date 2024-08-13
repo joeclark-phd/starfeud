@@ -6,7 +6,7 @@ use crate::util::position::Position;
 pub enum ShipMission {
     #[default]
     Idle,
-    GoToPlanet{planet_id: u64},
+    GoToBase{base_id: u64},
 }
 
 #[derive(Debug, Deserialize, Clone)]

@@ -1,12 +1,14 @@
 {
     "planets": [
         {"id": 0, "name":"Earth", "position":{"SpacePosition":{"x":0, "y":0}}, "planet_type": "Rocky"}, 
-        {"id": 1, "name":"Mars", "position":{"SpacePosition":{"x":1000, "y":0}}, "planet_type": "Rocky"}, 
-        {"id": 2, "name":"Pluto", "position":{"SpacePosition":{"x":0, "y":20000}}, "planet_type": "Rocky"}
+        {"id": 1, "name":"Mars", "position":{"SpacePosition":{"x":500, "y":0}}, "planet_type": "Rocky"}, 
+        {"id": 2, "name":"Pluto", "position":{"SpacePosition":{"x":0, "y":2000}}, "planet_type": "Rocky"}
+    ],
+    "bases": [
+        {"id": 0, "name":"Unified Earth", "position":{"PlanetPosition":{"planet_id": 0}}},
+        {"id": 1, "name":"Pluto Station", "position":{"PlanetPosition":{"planet_id": 2}}}
     ],
     "ships": [
-        {"id": 0, "name":"", "speed": 80.0, "position":{"PlanetPosition":{"planet_id": 0}}},
-        {"id": 0, "name":"", "speed": 175.0, "position":{"PlanetPosition":{"planet_id": 0}}},
         {"id": 0, "name":"", "speed": 55.0, "position":{"PlanetPosition":{"planet_id": 0}}}
     ],
     "ship_name_source": "ship_names.txt"

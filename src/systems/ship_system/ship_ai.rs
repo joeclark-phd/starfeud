@@ -1,22 +1,22 @@
 use rand::seq::{IteratorRandom, SliceRandom};
 
-use crate::{universe::{planet::Planet, ship::{Ship, ShipMission}}, util::position::Position};
+use crate::{universe::{base::Base, planet::Planet, ship::{Ship, ShipMission}}, util::position::Position};
 
 
 /// Create a ship mission going to any planet.
-pub fn go_to_any_planet(planets: &Vec<Planet>) -> ShipMission {
-    let planet_id = planets.choose(&mut rand::thread_rng()).unwrap().id;
-    ShipMission::GoToPlanet { planet_id }
+pub fn go_to_any_base(bases: &Vec<Base>) -> ShipMission {
+    let base_id = bases.choose(&mut rand::thread_rng()).unwrap().id;
+    ShipMission::GoToBase { base_id }
 }
 
 /// Create a ship mission going to any planet EXCEPT the one where the ship is currently located.
-pub fn go_to_another_planet(ship: &Ship, planets: &Vec<Planet>) -> ShipMission {
+pub fn go_to_another_base(ship: &Ship, bases: &Vec<Base>) -> ShipMission {
     match ship.position {
-        Position::PlanetPosition { planet_id } => {
-            let other_planets = planets.iter().filter(|p| p.id != planet_id);
-            let new_planet_id = other_planets.choose(&mut rand::thread_rng()).unwrap().id;
-            ShipMission::GoToPlanet { planet_id: new_planet_id }
+        Position::BasePosition { base_id } => {
+            let other_bases = bases.iter().filter(|b| b.id != base_id);
+            let new_base_id = other_bases.choose(&mut rand::thread_rng()).unwrap().id;
+            ShipMission::GoToBase { base_id: new_base_id }
         },
-        _ => go_to_any_planet(planets)
+        _ => go_to_any_base(bases)
     }
 }

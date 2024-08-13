@@ -2,8 +2,9 @@ use std::cell::Ref;
 
 use bufferbuffer::DoubleBuffer;
 use log::{debug, trace};
-use ship_ai::{go_to_another_planet, go_to_any_planet};
+use ship_ai::{go_to_another_base, go_to_any_base};
 
+use crate::universe::base::Base;
 use crate::universe::planet::Planet;
 use crate::universe::ship::{Ship, ShipMission};
 use crate::util::position::{get_distance_between_positions, get_position_between_positions, Position};
@@ -11,7 +12,7 @@ use crate::util::position::{get_distance_between_positions, get_position_between
 mod ship_ai;
 
 /// Iterate over all ships, and update them according to their current "mission".
-pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<Vec<Ship>>, planets: &Ref<Vec<Planet>>) {
+pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<Vec<Ship>>, planets: &Ref<Vec<Planet>>, bases: &Ref<Vec<Base>>) {
 
     // Clear the ship buffer and rebuild it completely.  Note: we might optimize in the future by just updating them in place.
     *shipbuf.next() = Vec::new();
@@ -22,22 +23,22 @@ pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<Vec<Ship>>, planets: &Ref<Vec<
 
         match ship.mission {
             ShipMission::Idle => {
-                new_ship.mission = go_to_any_planet(planets);
+                new_ship.mission = go_to_any_base(bases);
                 debug!("Ship {} was Idle. New mission: {:?}", ship.name, new_ship.mission);
             },
-            ShipMission::GoToPlanet{planet_id} => {
+            ShipMission::GoToBase{base_id} => {
                 // get distance to planet
-                let planet = planets.iter().find(|&x| x.id==planet_id).expect("Destination planet does not exist");
-                let distance_from_planet = get_distance_between_positions(&ship.position, &planet.position, planets);
+                let base = bases.iter().find(|&x| x.id==base_id).expect("Destination base does not exist");
+                let distance_from_planet = get_distance_between_positions(&ship.position, &base.position, planets, &bases);
                 if distance_from_planet <= ship.speed {
                     // if less than ship speed, arrive at planet
-                    new_ship.position = Position::PlanetPosition{planet_id};
+                    new_ship.position = Position::BasePosition { base_id };
                     // now that we've arrived, choose another planet to visit
-                    new_ship.mission = go_to_another_planet(&new_ship, planets);
+                    new_ship.mission = go_to_another_base(&new_ship, bases);
                     debug!("Ship {} has arrived at position {:?}. New mission: {:?}.", ship.name, new_ship.position, new_ship.mission);
                 } else {
                     // otherwise, find a position along the path and set position there
-                    new_ship.position = get_position_between_positions(&ship.position, &planet.position, &ship.speed, planets);
+                    new_ship.position = get_position_between_positions(&ship.position, &base.position, &ship.speed, planets, bases);
                 }
             }
         }

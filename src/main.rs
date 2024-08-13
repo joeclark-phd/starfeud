@@ -10,6 +10,7 @@ use game::Game;
 use log::{debug, trace};
 use procedural_generation::shipgen::procedurally_complete_ship_data;
 use serde_json::Value;
+use universe::base::Base;
 use universe::planet::Planet;
 use universe::ship::Ship;
 
@@ -44,6 +45,10 @@ fn main() {
         serde_json::from_value(scenario["planets"].take()).expect("Planet array was not valid."),
         Vec::new(),
     );
+    let mut basebuf: DoubleBuffer<Vec<Base>> = DoubleBuffer::new(
+        serde_json::from_value(scenario["bases"].take()).expect("Base array was not valid."),
+        Vec::new(),
+    );
     let mut ships: Vec<Ship> = serde_json::from_value(scenario["ships"].take()).expect("Ship array was not valid.");
     procedurally_complete_ship_data(&mut ships, &mut game.ship_name_generator);
     let mut shipbuf: DoubleBuffer<Vec<Ship>> = DoubleBuffer::new(
@@ -66,7 +71,8 @@ fn main() {
 
             update(&game);
             systems::planet_system::update_planetbuf(&mut planetbuf);
-            systems::ship_system::update_shipbuf(&mut shipbuf, &planetbuf.next_immut());
+            systems::base_system::update_basebuf(&mut basebuf);
+            systems::ship_system::update_shipbuf(&mut shipbuf, &planetbuf.next_immut(), &basebuf.next_immut());
             planetbuf.switch();
             shipbuf.switch();
             game.turn += 1;

@@ -12,7 +12,7 @@ use log::{debug, trace};
 use procedural_generation::shipgen::procedurally_complete_ship_data;
 use serde_json::Value;
 use universe::base::Base;
-use universe::planet::Planet;
+use universe::planet::{self, Planet};
 use universe::ship::Ship;
 
 mod game;
@@ -72,9 +72,11 @@ fn main() {
 
             update(&game);
             systems::planet_system::update_planetbuf(&mut planetbuf);
-            systems::base_system::update_basebuf(&mut basebuf);
+            systems::base_system::update_basebuf(&mut basebuf, &planetbuf.next_immut());
             systems::ship_system::update_shipbuf(&mut shipbuf, &planetbuf.next_immut(), &basebuf.next_immut());
+            // TODO: read orders off an event queue and process them; these would include interactions between ships and bases so they need multiple mutable buffers
             planetbuf.switch();
+            basebuf.switch();
             shipbuf.switch();
             game.turn += 1;
 

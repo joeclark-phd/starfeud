@@ -8,4 +8,13 @@ use crate::util::position::Position;
 pub struct Base {
     pub name: String,
     pub position: Position,
+    pub population: u64,
+
+    // Quantities of commodities stored. TODO: replace with a struct
+    #[serde(default)]
+    pub food: u64,
+    #[serde(default)]
+    pub ore: u64,
+    #[serde(default)]
+    pub gas: u64,
 }

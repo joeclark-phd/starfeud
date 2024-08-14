@@ -3,7 +3,7 @@ use std::collections::HashMap;
 
 use bufferbuffer::DoubleBuffer;
 use log::{debug, trace};
-use ship_ai::{go_to_another_base, go_to_any_base};
+use ship_ai::{go_to_another_base, go_to_any_base, plan_a_trading_mission};
 
 use crate::universe::base::Base;
 use crate::universe::planet::Planet;
@@ -13,7 +13,7 @@ use crate::util::position::{get_distance_between_positions, get_position_between
 mod ship_ai;
 
 /// Iterate over all ships, and update them according to their current "mission".
-pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<HashMap<u64,Ship>>, planets: &Ref<HashMap<u64,Planet>>, bases: &Ref<HashMap<u64,Base>>) {
+pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<HashMap<u64,Ship>>, planets: &HashMap<u64,Planet>, bases: &HashMap<u64,Base>) {
 
     // Clear the ship buffer and rebuild it completely.  Note: we might optimize in the future by just updating them in place.
     *shipbuf.next() = HashMap::new();
@@ -27,7 +27,7 @@ pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<HashMap<u64,Ship>>, planets: &
             None => {
                 // If ship is Idle, consider the options and select a job or trade.  
                 // Queue up orders: refuel if needed, travel to cargo pickup base, buy and load cargo, travel to dropoff base, unload and sell cargo.
-                new_ship.mission_queue.push_back(go_to_another_base(&new_ship, bases));
+                new_ship.mission_queue = plan_a_trading_mission(ship, bases, planets);
             }
             Some(mission) => {
                 // If ship has missions queued up: carry them out. If finished, set Idle.
@@ -46,6 +46,22 @@ pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<HashMap<u64,Ship>>, planets: &
                             // otherwise, find a position along the path and set position there
                             new_ship.position = get_position_between_positions(&ship.position, &base.position, &ship.speed, planets, bases);
                         }
+                    }
+
+                    ShipMission::BuyAndLoadCommodity(commodity) => {
+                        // TODO: issue an "order" to an event queue to check availability and price, decrement ship money and increment base money, decrement base inventory, increment ship cargo, and pop this order
+                        // TODO: take time to load cargo, tracking progress
+                        // TODO: cargo actually owned by "company"; the BUY order and LOAD order should be separated
+                        debug!("Ship {} is buying and loading commodity {}", new_ship.name, commodity);
+                        new_ship.mission_queue.pop_front();
+                    }
+
+                    ShipMission::UnloadAndSellCommodity(commodity) => {
+                        // TODO: before unloading, maybe check if it's still a good trade
+                        // TODO: unload cargo over time, tracking progress
+                        // TODO: issue an "order" to sell cargo
+                        debug!("Ship {} is unloading and selling commodity {}", new_ship.name, commodity);
+                        new_ship.mission_queue.pop_front();
                     }
 
                 }

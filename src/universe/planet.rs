@@ -5,6 +5,9 @@ use crate::util::position::Position;
 #[derive(Debug, Deserialize, Default, Clone)]
 pub enum PlanetType {
     #[default]
+    /// rocky planet having a life-supporting atmosphere
+    Terran,
+    /// rocky planet lacking a life-supporting atmosphere 
     Rocky,
     GasGiant,
 }

@@ -19,4 +19,6 @@ pub struct Planet {
     pub name: String,
     pub position: Position,
     pub planet_type: PlanetType,
+    pub land_sectors: u64,
+    pub bases: Vec<usize>
 }

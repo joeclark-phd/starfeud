@@ -1,8 +1,8 @@
 {
     "planets": {
-        "0": {"name":"Earth", "position":{"SpacePosition":{"x":0, "y":0}}, "planet_type": "Terran"}, 
-        "1": {"name":"Jupiter", "position":{"SpacePosition":{"x":800, "y":0}}, "planet_type": "GasGiant"}, 
-        "2": {"name":"Pluto", "position":{"SpacePosition":{"x":0, "y":2000}}, "planet_type": "Rocky"}
+        "0": {"name":"Earth", "position":{"SpacePosition":{"x":0, "y":0}}, "planet_type": "Terran", "land_sectors": 1000, "bases": []}, 
+        "1": {"name":"Jupiter", "position":{"SpacePosition":{"x":800, "y":0}}, "planet_type": "GasGiant", "land_sectors": 0, "bases": []}, 
+        "2": {"name":"Pluto", "position":{"SpacePosition":{"x":0, "y":2000}}, "planet_type": "Rocky", "land_sectors": 100, "bases": []}
     },
     "bases": {
         "0": {"name":"Unified Earth", "position":{"PlanetPosition":{"planet_id": 0}}, "population": 1000000, "food": 1000000, "ore": 1000000, "gas": 1000000},

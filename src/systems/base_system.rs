@@ -5,7 +5,7 @@ use bufferbuffer::DoubleBuffer;
 use crate::{universe::{base::Base, planet::{Planet, PlanetType}}, util::position::Position};
 
 /// Update bases (planetary populations, colonies, stations, etc), before ships make their moves.
-pub fn  update_basebuf(basebuf: &mut DoubleBuffer<HashMap<u64,Base>>, planets: &HashMap<u64,Planet>) {
+pub fn  update_basebuf(basebuf: &mut DoubleBuffer<HashMap<usize,Base>>, planets: &HashMap<usize,Planet>) {
 
     // Clear the base buffer and rebuild it completely.  Note: we might optimize in the future by just updating them in place.
     *basebuf.next() = HashMap::new();

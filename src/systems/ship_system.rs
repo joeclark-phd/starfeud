@@ -13,13 +13,13 @@ use crate::util::position::{get_distance_between_positions, get_position_between
 mod ship_ai;
 
 /// Iterate over all ships, and update them according to their current "mission".
-pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<HashMap<u64,Ship>>, planets: &HashMap<u64,Planet>, bases: &HashMap<u64,Base>) {
+pub fn  update_shipbuf(shipbuf: &mut DoubleBuffer<HashMap<usize,Ship>>, planets: &HashMap<usize,Planet>, bases: &HashMap<usize,Base>) {
 
     // Clear the ship buffer and rebuild it completely.  Note: we might optimize in the future by just updating them in place.
     *shipbuf.next() = HashMap::new();
 
     for (ship_id,ship) in shipbuf.current().iter() {
-        debug!("Ship {} is at position {:?} and doing missions {:?}", ship.name, ship.position, ship.mission_queue);
+        trace!("Ship {} is at position {:?} and doing missions {:?}", ship.name, ship.position, ship.mission_queue);
         let mut new_ship = ship.clone();
 
 

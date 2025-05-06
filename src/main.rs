@@ -42,17 +42,17 @@ fn main() {
 
     // Initialize the simulation data using a Double Buffer pattern.  Each turn, we build up the "next" game state
     // while keeping the current one immutable, then we switch the buffers in the subsequent turn.
-    let mut planetbuf: DoubleBuffer<HashMap<u64,Planet>> = DoubleBuffer::new(
+    let mut planetbuf: DoubleBuffer<HashMap<usize,Planet>> = DoubleBuffer::new(
         serde_json::from_value(scenario["planets"].take()).expect("Planet array was not valid."),
         HashMap::new(),
     );
-    let mut basebuf: DoubleBuffer<HashMap<u64,Base>> = DoubleBuffer::new(
+    let mut basebuf: DoubleBuffer<HashMap<usize,Base>> = DoubleBuffer::new(
         serde_json::from_value(scenario["bases"].take()).expect("Base array was not valid."),
         HashMap::new(),
     );
-    let mut ships: HashMap<u64,Ship> = serde_json::from_value(scenario["ships"].take()).expect("Ship array was not valid.");
+    let mut ships: HashMap<usize,Ship> = serde_json::from_value(scenario["ships"].take()).expect("Ship array was not valid.");
     procedurally_complete_ship_data(&mut ships, &mut game.ship_name_generator);
-    let mut shipbuf: DoubleBuffer<HashMap<u64,Ship>> = DoubleBuffer::new(
+    let mut shipbuf: DoubleBuffer<HashMap<usize,Ship>> = DoubleBuffer::new(
         ships,
         HashMap::new(),
     );

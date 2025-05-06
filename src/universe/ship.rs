@@ -6,9 +6,9 @@ use crate::util::position::Position;
 
 #[derive(Debug, Deserialize, Clone)]
 pub enum ShipMission {
-    GoToBase{base_id: u64},
-    BuyAndLoadCommodity(u64),
-    UnloadAndSellCommodity(u64),
+    GoToBase{base_id: usize},
+    BuyAndLoadCommodity(usize),
+    UnloadAndSellCommodity(usize),
 }
 
 #[derive(Debug, Deserialize, Clone)]
